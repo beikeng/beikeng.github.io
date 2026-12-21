@@ -566,3 +566,6 @@ details.service-detail p { padding: 0 22px 22px; font-size: 16px; margin: 0; }
 .triage-link { margin: 10px 0 0; }
 .triage-link a { color: var(--brand); font-weight: 650; font-size: 16px; }
 .triage-link a:hover { text-decoration: underline; }
+
+/* 底部 CTA 右侧感谢语 */
+.goal-note { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
