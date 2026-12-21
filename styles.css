@@ -417,7 +417,7 @@ details.service-detail p { padding: 0 22px 22px; font-size: 16px; margin: 0; }
 .qr-box {
   min-height: 280px; border-radius: 28px; background: rgba(255, 255, 255, 0.06);
   border: 1px dashed rgba(255, 255, 255, 0.28);
-  display: grid; place-items: center; text-align: center; padding: 24px;
+  display: grid; place-items: center end; text-align: right; padding: 24px 28px;
   color: rgba(255, 255, 255, 0.8);
 }
 .goal-title { font-weight: 650; color: #fff; margin-bottom: 12px; font-size: 17px; }
@@ -474,27 +474,18 @@ details.service-detail p { padding: 0 22px 22px; font-size: 16px; margin: 0; }
   h1 { font-size: clamp(44px, 12vw, 64px); }
   h2 { font-size: clamp(32px, 9vw, 46px); }
   p { font-size: 17px; }
-  .home-hero { padding: 28px 0 36px; }
-  .home-hero-shell { width: calc(100vw - 32px); gap: 22px; }
-  .home-hero-kicker { font-size: 14px; margin-bottom: 10px; line-height: 1.4; }
-  .home-hero-title { font-size: clamp(36px, 9.6vw, 44px); line-height: 1.0; letter-spacing: -0.04em; }
-  .home-hero-lead { margin-top: 14px; font-size: 16px; line-height: 1.55; }
-  .home-hero-meta { margin-top: 12px; font-size: 13.5px; line-height: 1.5; }
-  .home-hero-actions { display: grid; gap: 8px; margin-top: 16px; }
-  .home-hero-actions .btn.primary { width: 100%; min-height: 42px; }
-  .home-hero-link { font-size: 15px; justify-self: center; }
-  .pie-card { padding: 18px 16px; }
-  .pie-eyebrow { font-size: 11.5px; margin-bottom: 4px; }
-  .pie-card h2 { font-size: 21px; margin-bottom: 12px; }
-  .pie-wrap { grid-template-columns: 112px 1fr; gap: 12px; margin-bottom: 12px; }
-  .pie-chart { width: 112px; height: 112px; }
-  .pie-hole { inset: 24px; }
-  .pie-hole strong { font-size: 21px; }
-  .pie-hole small { font-size: 10px; margin-top: 2px; }
-  .pie-legend { width: 100%; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
-  .pie-legend li { font-size: 11.5px; gap: 5px; }
-  .pie-legend .dot { width: 8px; height: 8px; }
-  .sheet-tags span { padding: 4px 8px; font-size: 11px; }
+  .home-hero { padding: 72px 0 58px; }
+  .home-hero-shell { width: calc(100vw - 32px); gap: 38px; }
+  .home-hero-kicker { font-size: 16px; margin-bottom: 18px; }
+  .home-hero-title { font-size: clamp(42px, 11vw, 48px); line-height: 1.03; letter-spacing: -0.04em; }
+  .home-hero-lead { margin-top: 24px; font-size: 18px; line-height: 1.62; }
+  .home-hero-meta { margin-top: 18px; font-size: 15px; }
+  .home-hero-actions { display: grid; gap: 14px; margin-top: 28px; }
+  .home-hero-actions .btn.primary { width: 100%; }
+  .home-hero-link { font-size: 17px; justify-self: center; }
+  .pie-card { padding: 24px 20px; }
+  .pie-wrap { grid-template-columns: 1fr; gap: 18px; }
+  .pie-legend { width: 100%; }
   .home-proof { padding: 46px 0 74px; }
   .home-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .home-trust-item { padding: 14px 18px; }
@@ -569,3 +560,106 @@ details.service-detail p { padding: 0 22px 22px; font-size: 16px; margin: 0; }
 
 /* 底部 CTA 右侧感谢语 */
 .goal-note { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+
+/* ============ 首页 · Bento 数字总览 ============ */
+.bento-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.bento-card {
+  background: #fff; border: 1px solid var(--line-soft); border-radius: 24px;
+  padding: 26px 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  display: flex; flex-direction: column; justify-content: center;
+  grid-column: span 2; min-height: 150px;
+}
+.bento-card strong {
+  display: block; font-size: clamp(36px, 4vw, 52px); line-height: 1;
+  font-weight: 600; letter-spacing: -0.03em; color: var(--brand);
+}
+.bento-label { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.bento-main {
+  grid-column: span 3; grid-row: span 2; min-height: 300px;
+  background: linear-gradient(135deg, #3f0550 0%, #660874 55%, #8a2ea8 100%);
+  color: #fff; border: none; box-shadow: 0 24px 60px rgba(74, 6, 89, 0.28);
+  flex-direction: row; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 32px;
+}
+.bento-main-copy { display: flex; flex-direction: column; min-width: 0; }
+.bento-kicker { color: #ffd88a; font-size: 13px; letter-spacing: 1px; font-weight: 600; }
+.bento-num {
+  display: block; font-size: clamp(64px, 7vw, 96px) !important; line-height: 0.9 !important;
+  color: #fff !important; letter-spacing: -0.04em; margin: 10px 0 12px;
+}
+.bento-main .bento-label { color: rgba(255, 255, 255, 0.78); font-size: 16px; margin-top: 0; }
+.bento-donut {
+  width: 132px; height: 132px; flex: 0 0 auto; border-radius: 50%; position: relative;
+  background: conic-gradient(
+    #e9d5f5 0 14.81%, #c796e0 14.81% 24.69%, #a35fc4 24.69% 44.44%,
+    #f0a202 44.44% 59.26%, #e2c7ef 59.26% 71.60%, #d4ae2f 71.60% 90.12%,
+    #f1e8f7 90.12% 96.30%, #fbf7fd 96.30% 100%
+  );
+}
+.bento-donut::after { content: ""; position: absolute; inset: 34px; border-radius: 50%; background: #56096a; }
+.bento-card.bento-gold, .bento-card.bento-if { grid-column: span 3; }
+.bento-card.bento-gold { background: #fdf6e7; border-color: rgba(240, 162, 2, 0.35); }
+.bento-card.bento-gold strong { color: var(--accent-dark); }
+
+/* ============ 案例库 · 编辑目录 ============ */
+.case-index { border-top: 1px solid var(--line-soft); }
+.case-row { border-bottom: 1px solid var(--line-soft); }
+.case-row > summary {
+  display: grid; grid-template-columns: 56px 1fr auto 22px;
+  gap: 18px; align-items: center; padding: 22px 6px;
+  cursor: pointer; list-style: none; transition: background 0.18s ease;
+}
+.case-row > summary::-webkit-details-marker { display: none; }
+.case-row > summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--brand); text-align: right; }
+.case-row[open] > summary::after { content: "−"; }
+.case-row > summary:hover { background: rgba(102, 8, 116, 0.04); }
+.case-idx { font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.case-title { font-size: 20px; line-height: 1.35; font-weight: 650; color: var(--text); }
+.case-inline { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.case-row > summary:hover .case-title, .case-row[open] .case-title { color: var(--brand); }
+.case-row-body { padding: 0 6px 24px 74px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.case-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 4px 10px; border-radius: 999px; }
+.case-note { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+/* ============ 科研分诊 · 诊断单 ============ */
+.report-top {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center;
+  margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line-soft);
+}
+.report-inputs { display: grid; gap: 12px; }
+.report-input span, .report-label { display: block; font-size: 12px; color: var(--faint); letter-spacing: 0.5px; margin-bottom: 2px; }
+.report-input strong { font-size: 17px; line-height: 1.35; color: var(--text); }
+.report-arrow { font-size: 30px; line-height: 1; color: var(--brand); }
+.report-output .type-chips { margin-bottom: 0; }
+
+@media (max-width: 1060px) {
+  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-main { grid-column: span 2; grid-row: auto; min-height: 220px; }
+  .bento-card.bento-gold, .bento-card.bento-if { grid-column: span 1; }
+}
+@media (max-width: 900px) {
+  .bento-card { padding: 20px; min-height: 120px; border-radius: 20px; }
+  .bento-card strong { font-size: clamp(30px, 8.5vw, 40px); }
+  .bento-label { font-size: 13px; }
+  .bento-main { padding: 24px 22px; }
+  .bento-num { font-size: clamp(52px, 15vw, 72px) !important; }
+  .bento-donut { width: 96px; height: 96px; }
+  .bento-donut::after { inset: 25px; }
+  .case-row > summary { grid-template-columns: 32px 1fr 18px; gap: 8px 12px; padding: 18px 2px; }
+  .case-title { font-size: 17px; }
+  .case-inline { grid-column: 2; grid-row: 2; white-space: normal; font-size: 13px; }
+  .case-idx { align-self: start; padding-top: 3px; }
+  .case-row > summary::after { align-self: start; }
+  .case-row-body { padding: 0 2px 20px 44px; }
+  .report-top { grid-template-columns: 1fr; gap: 12px; }
+  .report-arrow { display: none; }
+  .report-inputs { grid-template-columns: 1fr 1fr; }
+  .report-input strong { font-size: 15px; }
+}
+
+/* ============ 移动端 Bento 配对 ============ */
+@media (max-width: 900px) {
+  .bento-grid > .bento-card { grid-column: span 1; }
+  .bento-grid > .bento-main { grid-column: span 2; }
+  .bento-grid > .bento-card:last-child { grid-column: span 2; }
+}

@@ -139,16 +139,32 @@
     var chips = (d.types[activeGoal] || []).map(function (t) {
       return "<span>" + t + "</span>";
     }).join("");
+
+    var dataBtn = document.querySelector('[data-triage-data="' + activeData + '"]');
+    var goalBtn = document.querySelector('[data-triage-goal="' + activeGoal + '"]');
+    var dataTitle = dataBtn ? dataBtn.querySelector("strong").textContent : "";
+    var goalTitle = goalBtn ? goalBtn.querySelector("strong").textContent : "";
+    var dir = TRIAGE_CASE_DIR[activeData] || "all";
+    var dirLabel = TRIAGE_DIR_LABEL[dir] || "相关";
+
     box.innerHTML =
-      "<h3>适合的文章类型</h3>" +
-      '<div class="type-chips">' + chips + "</div>" +
-      '<p class="triage-desc">' + d.desc + "</p>" +
-      '<p class="triage-note">' + g + "</p>" +
-      '<p class="triage-case">参考案例：' + d.case + "</p>" +
-      '<p class="triage-link"><a href="#/cases" data-case-filter="' +
-      (TRIAGE_CASE_DIR[activeData] || "all") + '">看「' +
-      (TRIAGE_DIR_LABEL[TRIAGE_CASE_DIR[activeData]] || "相关") +
-      '」方向的案例 ›</a></p>';
+      '<div class="report">' +
+        '<div class="report-top">' +
+          '<div class="report-inputs">' +
+            '<div class="report-input"><span>你的基础</span><strong>' + dataTitle + '</strong></div>' +
+            '<div class="report-input"><span>你的目标</span><strong>' + goalTitle + '</strong></div>' +
+          '</div>' +
+          '<div class="report-arrow" aria-hidden="true">→</div>' +
+          '<div class="report-output">' +
+            '<span class="report-label">建议的文章类型</span>' +
+            '<div class="type-chips">' + chips + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="triage-desc">' + d.desc + '</p>' +
+        '<p class="triage-note">' + g + '</p>' +
+        '<p class="triage-case">参考案例：' + d.case + '</p>' +
+        '<p class="triage-link"><a href="#/cases" data-case-filter="' + dir + '">看「' + dirLabel + '」方向的案例 ›</a></p>' +
+      '</div>';
 
     document.querySelectorAll("[data-triage-data]").forEach(function (btn) {
       var on = btn.getAttribute("data-triage-data") === activeData;
@@ -168,7 +184,7 @@
   var activeFilter = "all";
 
   function applyCaseFilter() {
-    document.querySelectorAll("#case-library .case-card").forEach(function (card) {
+    document.querySelectorAll("#case-library .case-row").forEach(function (card) {
       var cats = (card.getAttribute("data-cats") || "").split(/\s+/);
       card.hidden = activeFilter !== "all" && cats.indexOf(activeFilter) === -1;
     });
